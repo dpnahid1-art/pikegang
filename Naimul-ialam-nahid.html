@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BD Taka X - Earn Money Online</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src='https://libtl.com/sdk.js' data-zone='10429324' data-sdk='show_10429324'></script>
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; -webkit-tap-highlight-color: transparent; }
+        .page { display: none; padding-bottom: 110px; }
+        .active-page { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-btn.active { color: #2563eb; transform: translateY(-5px); transition: 0.3s; }
+        .glass-card { background: white; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+        input { border: 1px solid #ddd; padding: 12px; border-radius: 12px; width: 100%; margin-top: 8px; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bg text-white p-5 sticky top-0 z-50 flex justify-between items-center shadow-lg rounded-b-[30px]">
+        <div>
+            <p class="text-xs opacity-80">Welcome,</p>
+            <h1 class="text-lg font-bold">BD Taka X</h1>
+        </div>
+        <div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-2xl flex items-center">
+            <i class="fas fa-coins text-yellow-300 mr-2"></i>
+            <span id="total-points" class="font-bold">0</span>
+        </div>
+    </div>
+
+    <div id="home" class="page active-page p-5">
+        <div class="glass-card p-6 mb-5 text-center">
+            <p class="text-gray-400 text-sm mb-1">My Dashboard</p>
+            <h2 class="text-2xl font-black text-blue-600">ID: 5829402</h2>
+            <div class="flex justify-around mt-6 border-t pt-4">
+                <div>
+                    <p class="text-xs text-gray-400 uppercase">Ads Seen</p>
+                    <p id="ads-count" class="text-xl font-bold">0</p>
+                </div>
+                <div class="border-l h-10"></div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase">Balance</p>
+                    <p id="money-val" class="text-xl font-bold text-green-600">৳ 0.00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 text-center border-2 border-dashed border-blue-200">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600 text-2xl">
+                <i class="fas fa-play"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-1">অ্যাড দেখে ইনকাম</h3>
+            <p class="text-gray-500 text-xs mb-6">একটি অ্যাড দেখলে সরাসরি ১০ পয়েন্ট পাবেন।</p>
+            <button onclick="triggerAd()" id="ad-btn" class="gradient-bg text-white w-full py-4 rounded-2xl font-black shadow-lg active:scale-95 transition-all">
+                WATCH ADS (+10 PTS)
+            </button>
+        </div>
+    </div>
+
+    <div id="support" class="page p-5 text-center">
+        <h2 class="text-xl font-black mb-5 text-gray-800">Help & Support</h2>
+        
+        <div class="glass-card p-6 mb-4">
+            <i class="fas fa-headset text-4xl text-blue-500 mb-3"></i>
+            <h3 class="font-bold text-lg mb-1">Contact Admin</h3>
+            <p class="text-gray-500 text-xs mb-4">আপনার যেকোনো সমস্যার জন্য মেসেজ দিন।</p>
+            <a href="https://t.me/BDTTaka_support" target="_blank" class="block w-full bg-blue-600 text-white py-3 rounded-xl font-bold shadow-md">Support Group</a>
+        </div>
+
+        <div class="glass-card p-6">
+            <i class="fas fa-check-circle text-4xl text-green-500 mb-3"></i>
+            <h3 class="font-bold text-lg mb-1">Payment Proof</h3>
+            <p class="text-gray-500 text-xs mb-4">আমাদের পেমেন্ট প্রুফ চ্যানেল জয়েন করুন।</p>
+            <a href="https://t.me/bdttakax" target="_blank" class="block w-full bg-green-500 text-white py-3 rounded-xl font-bold shadow-md">Join Proof Channel</a>
+        </div>
+    </div>
+
+    <div id="task" class="page p-5">
+        <h2 class="text-xl font-black mb-5">Tasks</h2>
+        <div class="glass-card p-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fab fa-telegram text-3xl text-blue-500 mr-4"></i>
+                <p class="font-bold">Join Our Group</p>
+            </div>
+            <a href="https://t.me/bdttakax" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm">Join</a>
+        </div>
+    </div>
+
+    <div id="wallet" class="page p-5">
+        <div class="gradient-bg p-8 rounded-[30px] text-white shadow-xl mb-6 text-center">
+            <p class="text-sm opacity-80 uppercase">Available Points</p>
+            <h2 id="wallet-points" class="text-5xl font-black my-2">0</h2>
+            <p id="wallet-money" class="text-yellow-300 font-bold">৳ 0.00</p>
+        </div>
+        <div class="glass-card p-6">
+            <h3 class="font-bold mb-4">Withdraw Money</h3>
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <button onclick="selectMethod('Bkash')" class="border rounded-xl p-2 focus:ring-2 ring-blue-500">
+                    <img src="https://i.ibb.co.com/8Tks7hw/images-4.jpg" class="w-8 h-8 mx-auto mb-1">
+                    <span class="text-[10px] block">Bkash</span>
+                </button>
+                <button onclick="selectMethod('Nagad')" class="border rounded-xl p-2 focus:ring-2 ring-blue-500">
+                    <img src="https://i.ibb.co.com/s95h7rgy/images-3.jpg" class="w-8 h-8 mx-auto mb-1">
+                    <span class="text-[10px] block">Nagad</span>
+                </button>
+                <button onclick="selectMethod('USDT')" class="border rounded-xl p-2 focus:ring-2 ring-blue-500">
+                    <img src="https://i.ibb.co.com/B5wP8dJy/15301795.png" class="w-8 h-8 mx-auto mb-1">
+                    <span class="text-[10px] block">USDT</span>
+                </button>
+            </div>
+            <div id="withdraw-form" class="hidden">
+                <p class="text-xs font-bold text-blue-600 mb-2">Method: <span id="selected-method-name"></span></p>
+                <input type="number" id="withdraw-amount" placeholder="Min 1000 Points">
+                <input type="text" id="wallet-number" placeholder="Number / Address">
+                <button onclick="processWithdraw()" class="w-full gradient-bg text-white py-3 rounded-xl font-bold mt-4">Withdraw Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reffar" class="page p-5">
+        <div class="glass-card p-8 text-center">
+            <i class="fas fa-user-plus text-4xl text-yellow-500 mb-4"></i>
+            <h2 class="text-xl font-bold mb-4">Refer Friends</h2>
+            <p id="ref-link" class="bg-gray-100 p-3 rounded-xl text-xs font-mono mb-4 text-blue-600">https://t.me/BDTTakaX_bot/ref5829402</p>
+            <button onclick="copyLink()" class="w-full bg-black text-white py-4 rounded-2xl font-bold">Copy Referral Link</button>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-4 z-50 rounded-t-[30px] shadow-2xl">
+        <button onclick="showPage('home')" id="nav-home" class="nav-btn active flex flex-col items-center">
+            <i class="fas fa-home"></i><span class="text-[10px] mt-1">Home</span>
+        </button>
+        <button onclick="showPage('task')" id="nav-task" class="nav-btn flex flex-col items-center">
+            <i class="fas fa-bolt"></i><span class="text-[10px] mt-1">Task</span>
+        </button>
+        <button onclick="showPage('wallet')" id="nav-wallet" class="nav-btn flex flex-col items-center">
+            <i class="fas fa-wallet"></i><span class="text-[10px] mt-1">Wallet</span>
+        </button>
+        <button onclick="showPage('support')" id="nav-support" class="nav-btn flex flex-col items-center">
+            <i class="fas fa-headset"></i><span class="text-[10px] mt-1">Help</span>
+        </button>
+        <button onclick="showPage('reffar')" id="nav-reffar" class="nav-btn flex flex-col items-center">
+            <i class="fas fa-share-alt"></i><span class="text-[10px] mt-1">Refer</span>
+        </button>
+    </div>
+
+    <script>
+        let points = parseInt(localStorage.getItem('points')) || 0;
+        let adsCount = parseInt(localStorage.getItem('adsCount')) || 0;
+        let selectedMethod = "";
+
+        function updateUI() {
+            document.getElementById('total-points').innerText = points;
+            document.getElementById('wallet-points').innerText = points;
+            document.getElementById('ads-count').innerText = adsCount;
+            let taka = (points / 100) * 5;
+            document.getElementById('money-val').innerText = '৳ ' + taka.toFixed(2);
+            document.getElementById('wallet-money').innerText = '৳ ' + taka.toFixed(2);
+            localStorage.setItem('points', points);
+            localStorage.setItem('adsCount', adsCount);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active-page');
+            document.getElementById('nav-' + pageId).classList.add('active');
+        }
+
+        function triggerAd() {
+            const btn = document.getElementById('ad-btn');
+            const showAd = window['show_10429324'];
+            btn.disabled = true;
+            btn.innerText = "LOADING AD...";
+
+            if (typeof showAd === 'function') {
+                showAd().catch(e => console.log("Ad Blocked"));
+            }
+
+            setTimeout(() => {
+                points += 10;
+                adsCount++;
+                updateUI();
+                alert("Success! 10 points added.");
+                btn.disabled = false;
+                btn.innerText = "WATCH ADS (+10 PTS)";
+            }, 1000);
+        }
+
+        function selectMethod(method) {
+            selectedMethod = method;
+            document.getElementById('withdraw-form').classList.remove('hidden');
+            document.getElementById('selected-method-name').innerText = method;
+        }
+
+        function processWithdraw() {
+            const amt = document.getElementById('withdraw-amount').value;
+            if (amt < 1000 || amt > points) {
+                alert("Insufficient points! Min 1000.");
+                return;
+            }
+            alert("Withdraw request sent successfully!");
+            points -= parseInt(amt);
+            updateUI();
+            document.getElementById('withdraw-form').classList.add('hidden');
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(document.getElementById('ref-link').innerText);
+            alert("Referral link copied!");
+        }
+
+        window.onload = updateUI;
+    </script>
+</body>
+</html>
